@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>About</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+  <body>
+
+    <header>
+    <img src="logo.png" alt="ABC Fitness Studio Logo" width="120">
+    
+    <h1>About</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a href="membership.html">Membership</a>
+      </nav>
+    </header>
+
+    <main>
+    <section>
+    
+    <h2>About Us</h2>
+
+    <p>
+    ABC Fitness Studio is dedicated to helping individuals build strength, improve balance, and acheive overall wellness. We offer personal training, group classes, and flexible membership plans for all finess levels.
+    </p>
+
+  </section>
+
+  <secion>
+  <img src="fitness.jpg" alt="Fitness Studio" width="400">
+  </section>
+
+  <section>
+  <h3>Business Hours</h3>
+
+  <p>
+    Monday-Friday: 6a.m. to 8p.m.<br>
+    Saturday: 8a.m. to 6p.m.<br>
+    Sunday: Closed
+  </p>
+</section>
+
+<section>
+<h3>Contact Us / Customer Requests</h3>
+
+<form onsubmit="showMessage(event)">
+
+<div>
+<label for="name">Name:</label>
+<input type="text" id="name" name="name" required>
+</div>
+
+<div>
+<label for="email">Email:</label>
+<input type="email" id="email" name="email" required>
+</div>
+
+<div>
+<label for="message">Message:</label>
+<textarea id="message" name="message" required></textarea>
+</div>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</section>
+</main>
+
+<footer>
+
+  <section>
+  <h3>Quick Links</h3>
+  
+  <ul>
+  <li><a href="index.html">Home</a></li>
+  <li><a href="about.html">About</a></li>
+  <li><a href="gallery.html">Gallery</a></li>
+  <li><a href="membership.html">Membership</a></li>
+  </ul>
+  
+</section>
+
+<section>
+
+<h3>Social Media</h3>
+<a href="#">Facebook</a>
+<a href="#">Instagram</a>
+
+</section>
+
+
+<section>
+
+
+  <h3>Newsletter Signup</h3>
+
+  <form>
+  
+  <label>Email:</label><br>
+  <input type="email" name="email">
+
+  <br><br>
+
+  <button onclick="subscribeAlert()">Subscribe</button>
+
+  </form>
+</section>
+</footer>
+
+<script>
+function subscribeAlert() {
+    alert("Thank you for subscribing.");
+}
+</script>
+
+<script>
+function showMessage(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let message = document.getElementById("message").value;
+
+    let formData = {
+        name: name,
+        email: email,
+        message: message
+    };
+
+    localStorage.setItem("contact", JSON.stringify(formData));
+
+    alert("Thank you for your message.");
+}
+</script>
+
+</body>
+</html>

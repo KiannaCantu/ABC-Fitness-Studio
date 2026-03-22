@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Gallery</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+  <body>
+
+    <header>
+      <img src="logo.png" alt="ABC Fitness Studio Logo" width="120">
+      <h1>Gallery</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+        <a href="membership.html">Membership</a>
+      </nav>
+    </header>
+
+    <main>
+    <section>
+    <div>
+    <button onclick="viewCart()">View Shopping Cart</button>
+    <button onclick="clearCart()">Clear Cart</button>
+    <button onclick="processOrder()">Process Order</button>
+</div>
+    </section>
+
+    <section>
+    <h2>Product Gallery</h2>
+    
+    <table border="1">
+    
+    <tr>
+    <td>
+    <img src="yoga1.jpg" width="200">
+    <p>Individual yoga session</p>
+    <button onclick="addToCart('Individual yoga session')">Add to Cart</button>
+    </td>
+
+    <td>
+    <img src="yoga2.jpg" width="200">
+    <p>Group yoga session</p>
+   <button onclick="addToCart('Group yoga session')">Add to Cart</button>
+    </td>
+
+    <td>
+    <img src="pilates1.jpg" width="200">
+    <p>Individual pilates session</p>
+    <button onclick="addToCart('Individual pilates session')">Add to Cart</button>
+    </td>
+  </tr>
+
+    <tr>
+    <td>
+    <img src="pilates2.jpg" width="200">
+    <p>Group pilates session</p>
+    <button onclick="addToCart('Group pilates session')">Add to Cart</button>
+    </td>
+
+    <td>
+    <img src="kickboxing1.jpg" width="200">
+    <p>Individual kickboxing session</p>
+    <button onclick="addToCart('Individual kickboxing session')">Add to Cart</button>
+    </td>
+        
+    <td>
+    <img src="kickboxing2.jpg" width="200">
+    <p>Group kickboxing session</p>
+    <button onclick="addToCart('Group kickboxing session')">Add to Cart</button>
+    </td>
+  </tr>
+    
+    <tr>
+    <td>
+    <img src="yogamat.jpg" width="200">
+    <p>Yoga mat</p>
+    <button onclick="addToCart('Yoga mat')">Add to Cart</button>
+    </td>
+
+    <td>
+    <img src="waterbottle.jpg" width="200">
+    <p>Water bottle</p>
+    <button onclick="addToCart('Water bottle')">Add to Cart</button>
+    </td>
+
+    <td>
+    <img src="teeshirt.jpg" width="200">
+    <p>Tee shirt</p>
+    <button onclick="addToCart('Tee shirt')">Add to Cart</button>
+    </td>
+    <tr>
+    
+    
+    </table>
+    </section>
+    </main>
+    <footer>
+
+      <section>
+      <h3>Quick Links</h3>
+      
+      <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="membership.html">Membership</a></li>
+      </ul>
+      
+    </section>
+  
+    <section>
+  
+    <h3>Social Media</h3>
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+  
+    </section>
+  
+  
+    <section>
+    
+  
+      <h3>Newsletter Signup</h3>
+  
+      <form>
+      
+      <label>Email:</label><br>
+      <input type="email" name="email">
+  
+      <br><br>
+  
+      <button onclick="subscribeAlert()">Subscribe</button>
+  
+      </form>
+    </section>
+    </footer>
+  
+    <script>
+function subscribeAlert() {
+    alert("Thank you for subscribing.");
+}
+</script>
+
+  <script>
+function clearCart() {
+    sessionStorage.removeItem("cart");
+    alert("Cart cleared.");
+}
+</script>
+
+
+<script>
+function processOrder() {
+    sessionStorage.removeItem("cart");
+    alert("Thank you for your order.");
+}
+</script>
+    
+
+<script>
+function addToCart(item) {
+    let cart = JSON.parse(sessionStorage.getItem("cart")) || [];
+
+    cart.push(item);
+
+    sessionStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(item + " added to the cart.");
+}
+</script>
+
+<script>
+function viewCart() {
+    let cart = JSON.parse(sessionStorage.getItem("cart")) || [];
+
+    if (cart.length === 0) {
+        alert("Your cart is empty.");
+    } else {
+        alert("Cart Items: " + cart.join(", "));
+    }
+}
+</script>
+
+    </body>
+  </html>
+    
+      
+        
+    
