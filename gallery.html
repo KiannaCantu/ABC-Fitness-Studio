@@ -126,22 +126,25 @@
   
       <h3>Newsletter Signup</h3>
   
-      <form>
-      
-      <label>Email:</label><br>
-      <input type="email" name="email">
-  
-      <br><br>
-  
-      <button onclick="subscribeAlert()">Subscribe</button>
-  
-      </form>
+      <form onsubmit="subscribeAlert(event)">
+    <input type="email" id="subscribeEmail" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+</form>
+
     </section>
     </footer>
   
-    <script>
-function subscribeAlert() {
-    alert("Thank you for subscribing.");
+  <script>
+function subscribeAlert(event) {
+    event.preventDefault();
+
+    let email = document.getElementById("subscribeEmail").value;
+
+    if (email === "") {
+        alert("Please enter your email.");
+    } else {
+        alert("Thank you for subscribing.");
+    }
 }
 </script>
 
